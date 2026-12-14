@@ -1,0 +1,43 @@
+[project]
+name = "algoseek-pipeline"
+version = "0.1.0"
+description = "Onboarding pipeline for the AlgoSeek US Equities dataset: S3 vendor files -> curated datasets -> API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "fastapi>=0.115",
+    "polars>=2.2",
+    "pydantic-settings>=2.6",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.32",
+]
+
+[project.scripts]
+algoseek-pipeline = "algoseek_pipeline.cli:main"
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[s3]>=1.35",
+    "httpx2>=2.18.1",
+    "moto[s3]>=5.0",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
